@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Freitas | João Pinheiro, Belo Horizonte</title>
+<meta name="description" content="Corte, barba e acabamento no bairro João Pinheiro, em Belo Horizonte. Escolha o serviço e o horário e agende pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B4AA0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bowlby+One&display=swap">
+<style>
+:root{
+  --cal:#FAFBF8;        /* parede branca */
+  --barrado:#1B4AA0;    /* azul do barrado */
+  --sombra:#12336F;     /* azul da sombra do letreiro */
+  --letreiro:#D3231B;   /* vermelho do letreiro */
+  --pente:#FFC52E;      /* amarelo */
+  --tinta:#14203A;      /* texto */
+  --margem:clamp(20px,5vw,64px);
+  --letra:"Bowlby One","Arial Black",Impact,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cal);color:var(--tinta);font:400 1.0625rem/1.5 Barlow,"Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+h1,h2,p,ul,dl,dd,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+h2,legend{font:400 clamp(1.5rem,1.2rem + 1.4vw,2.125rem)/1.15 var(--letra);text-wrap:balance}
+.miolo{max-width:1120px;margin-inline:auto;padding-inline:var(--margem)}
+:focus-visible{outline:3px solid var(--pente);outline-offset:3px}
+.claro :focus-visible{outline-color:var(--letreiro)}
+
+.previa{background:var(--pente);font-size:.9375rem;font-weight:600;padding:10px 0}
+
+/* letreiro */
+.topo{overflow:hidden}
+.topo .miolo{padding-block:clamp(32px,6vw,64px) clamp(28px,4vw,44px)}
+h1{font:400 clamp(3rem,14.6vw,10rem)/.94 var(--letra);color:var(--letreiro);letter-spacing:-.01em;
+  text-shadow:.012em .012em 0 var(--cal),.02em .02em 0 var(--cal),.03em .03em 0 var(--sombra),.04em .04em 0 var(--sombra),.05em .05em 0 var(--sombra),.06em .06em 0 var(--sombra),.07em .07em 0 var(--sombra)}
+h1 span{display:block}
+.chamada{margin-top:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.chamada p{font-size:clamp(1.1875rem,1.1rem + .5vw,1.4375rem);line-height:1.4;max-width:30em}
+.estado{font-weight:700}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;border:0;border-radius:6px;
+  background:var(--letreiro);color:#fff;font:700 1.1875rem/1.2 Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.botao:hover{background:#B31B14}
+.botao:active{transform:translateY(2px)}
+
+/* pente: metade de dente largo, metade de dente fino */
+.pente{height:clamp(44px,7vw,76px);display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(var(--pente),var(--pente)) bottom/100% 36% no-repeat;
+  animation:pentear .9s cubic-bezier(.2,.8,.2,1) both}
+.pente i{display:block;height:70%}
+.pente i:first-child{background:repeating-linear-gradient(90deg,var(--pente) 0 8px,transparent 8px 16px)}
+.pente i:last-child{background:repeating-linear-gradient(90deg,var(--pente) 0 4px,transparent 4px 8px)}
+@keyframes pentear{from{transform:translateX(-100%)}to{transform:none}}
+
+/* tabela pintada no barrado */
+.barrado{background:var(--barrado);color:#fff}
+.barrado .miolo{padding-block:clamp(36px,5vw,64px)}
+.tabela{margin-top:18px;display:grid;column-gap:64px}
+.linha{display:flex;align-items:center;gap:14px;min-height:64px;cursor:pointer;border-bottom:2px solid rgba(255,255,255,.22)}
+.linha input{appearance:none;flex:none;width:30px;height:30px;margin:0;border:3px solid #fff;border-radius:4px;display:grid;place-items:center;cursor:pointer}
+.linha input::after{content:"";width:9px;height:16px;margin-top:-4px;border:solid var(--sombra);border-width:0 4px 4px 0;transform:rotate(42deg) scale(0);transition:transform .15s}
+.linha input:checked{background:var(--pente);border-color:var(--pente)}
+.linha input:checked::after{transform:rotate(42deg) scale(1)}
+.nome{flex:1;font-size:1.25rem;font-weight:600;line-height:1.2}
+.nome small{display:block;font-size:1rem;font-weight:400;color:#D9E4FA}
+.preco{font:400 1.375rem/1 var(--letra);color:var(--pente);white-space:nowrap}
+.dica{margin-top:20px;font-size:1.125rem}
+
+/* dia e hora */
+.agenda .miolo{padding-block:clamp(36px,5vw,64px) 28px;display:grid;gap:36px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin-top:16px}
+#dias{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
+.ficha{position:relative}
+.ficha input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ficha span{display:grid;place-items:center;min-height:48px;padding:8px 4px;border:2px solid var(--barrado);border-radius:6px;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums;color:var(--sombra);text-align:center;line-height:1.2}
+.ficha input:hover+span{background:#E4ECFB}
+.ficha input:checked+span{background:var(--barrado);color:#fff}
+.ficha input:focus-visible+span{outline:3px solid var(--letreiro);outline-offset:3px}
+.turno{margin-top:18px;font-weight:600}
+.turno+.fichas{margin-top:8px}
+.campo label{font-weight:600;display:block;margin-bottom:8px}
+.campo input{width:100%;max-width:420px;min-height:52px;padding:10px 14px;border:2px solid var(--barrado);border-radius:6px;background:#fff;color:inherit;font:inherit}
+
+.fecho{position:sticky;bottom:0;z-index:2;background:var(--cal);border-top:4px solid var(--pente)}
+.fecho .miolo{padding-block:14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
+.resumo{font-size:1.0625rem;line-height:1.35;flex:1 1 230px}
+.resumo b{display:block;font-size:1.1875rem}
+.resumo.falta b{color:var(--letreiro)}
+.nota{padding-block:18px 48px}
+
+/* onde fica */
+.onde .miolo{display:grid;gap:32px}
+.onde p{margin-top:12px;font-size:1.125rem}
+.onde a:not(.botao){text-underline-offset:4px;text-decoration-thickness:2px;font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:22px}
+.acoes .botao{background:var(--pente);color:var(--tinta)}
+.acoes .botao:hover{background:#FFD564}
+.horas{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font-size:1.125rem}
+.horas dt{font-weight:600}
+.mapa{width:100%;height:320px;border:0;border-radius:6px;background:#D9E4FA}
+
+@media (min-width:820px){
+  .tabela{grid-template-columns:1fr 1fr}
+  .agenda .miolo{grid-template-columns:1fr 1fr;column-gap:64px}
+  .campo{grid-column:1}
+  .horarios{grid-column:2;grid-row:1/span 2}
+  .onde .miolo{grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}
+  .mapa{height:380px}
+}
+@media (max-width:480px){
+  .chamada .botao{width:100%}
+  .fecho .miolo{flex-wrap:nowrap;gap:14px}
+  .fecho .botao{min-height:52px;padding-inline:20px}
+  .resumo{flex:1 1 0;min-width:0}
+  .extra{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="previa"><div class="miolo">Prévia para aprovação. Preços, durações e endereço ainda serão confirmados com a barbearia.</div></div>
+
+<header class="topo claro">
+  <div class="miolo">
+    <h1><span>Barbearia</span><span>Freitas</span></h1>
+    <div class="chamada">
+      <p>Corte, barba e acabamento no João Pinheiro, em Belo Horizonte. <span class="estado" id="estado">Segunda a sábado, das 8h às 19h.</span></p>
+      <a class="botao" href="#agendar">Agendar horário</a>
+    </div>
+  </div>
+  <div class="pente" aria-hidden="true"><i></i><i></i></div>
+</header>
+
+<main>
+<form id="agendar" novalidate>
+  <section class="barrado">
+    <div class="miolo">
+      <fieldset>
+        <legend>O que você vai fazer?</legend>
+        <div class="tabela" id="tabela"></div>
+      </fieldset>
+      <p class="dica">Corte e barba juntos saem por R$ 50.</p>
+    </div>
+  </section>
+
+  <section class="agenda claro">
+    <div class="miolo">
+      <fieldset>
+        <legend>Que dia?</legend>
+        <div class="fichas" id="dias"></div>
+      </fieldset>
+      <fieldset class="horarios" id="horarios" tabindex="-1">
+        <legend>Que horas?</legend>
+        <div id="horas"></div>
+      </fieldset>
+      <div class="campo">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="given-name" maxlength="40">
+      </div>
+    </div>
+  </section>
+
+  <div class="fecho claro">
+    <div class="miolo">
+      <p class="resumo" id="resumo" role="status"></p>
+      <a class="botao" id="enviar" href="https://wa.me/5531992888042" target="_blank" rel="noopener">Agendar<span class="extra">&nbsp;pelo WhatsApp</span></a>
+    </div>
+  </div>
+  <div class="claro"><p class="miolo nota">Você envia o pedido pelo WhatsApp e a barbearia confirma o horário na conversa. Também atendemos por ordem de chegada, com preferência para quem marcou.</p></div>
+</form>
+
+<section class="barrado onde">
+  <div class="miolo">
+    <div>
+      <h2>Onde fica</h2>
+      <p>Avenida Ribeiro de Paiva, número a confirmar<br>João Pinheiro, Belo Horizonte, MG<br>CEP 30530-170</p>
+      <div class="acoes">
+        <a class="botao" href="https://www.google.com/maps/dir/?api=1&amp;destination=-19.9336691,-44.0018082" target="_blank" rel="noopener">Ver como chegar</a>
+        <a href="tel:+5531992888042">Ligar para (31) 99288-8042</a>
+      </div>
+      <dl class="horas">
+        <dt>Segunda a sábado</dt><dd>8h às 19h</dd>
+        <dt>Domingo</dt><dd>Fechado</dd>
+      </dl>
+      <p><a href="https://maps.google.com/?cid=6286633715620073188" target="_blank" rel="noopener">Ver avaliações no Google</a></p>
+    </div>
+    <iframe class="mapa" title="Mapa com a localização da Barbearia Freitas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=-19.9336691,-44.0018082&amp;z=16&amp;hl=pt-BR&amp;output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<script>
+/* ===== Para mudar os dados, edite só este bloco ===== */
+const WHATSAPP = '5531992888042';
+const SERVICOS = [
+  {id:'corte',       nome:'Corte',       preco:30, min:40},
+  {id:'barba',       nome:'Barba',       preco:25, min:30},
+  {id:'sobrancelha', nome:'Sobrancelha', preco:10, min:15},
+  {id:'pezinho',     nome:'Pezinho',     preco:15, min:20},
+  {id:'relaxamento', nome:'Relaxamento', preco:30, min:35},
+  {id:'quimica',     nome:'Química',     preco:90, min:90}
+];
+const PRECO_CORTE_E_BARBA = 50;
+const ABRE = 8*60, FECHA = 19*60, INTERVALO = 30, ANTECEDENCIA = 30;
+const DIA_FECHADO = 0;                     // 0 = domingo
+const FERIADOS = ['25/12','01/01'];        // dias sem atendimento
+/* ==================================================== */
+
+const $ = id => document.getElementById(id);
+const dois = n => String(n).padStart(2,'0');
+const agora = () => new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const data = d => dois(d.getDate())+'/'+dois(d.getMonth()+1);
+const hora = m => Math.floor(m/60)+'h'+(m%60 ? dois(m%60) : '');
+const tempo = m => m<60 ? m+' min' : hora(m);
+const aberto = d => d.getDay()!==DIA_FECHADO && !FERIADOS.includes(data(d));
+const SEMANA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const lista = a => a.length<2 ? a.join('') : a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+
+const escolha = {servicos:new Set(['corte']), dia:null, hora:null};
+
+function conta(){
+  const s = SERVICOS.filter(x => escolha.servicos.has(x.id));
+  let total = s.reduce((t,x)=>t+x.preco,0);
+  if(escolha.servicos.has('corte') && escolha.servicos.has('barba'))
+    total += PRECO_CORTE_E_BARBA - SERVICOS[0].preco - SERVICOS[1].preco;
+  return {s, total, min:s.reduce((t,x)=>t+x.min,0)};
+}
+function horariosDe(d){
+  const n = agora(), hoje = data(d)===data(n), dur = conta().min || INTERVALO, r = [];
+  for(let m=ABRE; m+dur<=FECHA; m+=INTERVALO)
+    if(!hoje || m >= n.getHours()*60+n.getMinutes()+ANTECEDENCIA) r.push(m);
+  return r;
+}
+function diasLivres(){
+  const r = [], n = agora();
+  for(let i=0; r.length<7 && i<21; i++){
+    const d = new Date(n.getFullYear(), n.getMonth(), n.getDate()+i);
+    if(aberto(d) && horariosDe(d).length) r.push({d, nome:i===0?'Hoje':i===1?'Amanhã':SEMANA[d.getDay()]});
+  }
+  return r;
+}
+function ficha(grupo, valor, texto, marcado){
+  return `<label class="ficha"><input type="radio" name="${grupo}" value="${valor}"${marcado?' checked':''}><span>${texto}</span></label>`;
+}
+function desenha(){
+  const dias = diasLivres();
+  if(!dias.some(x=>data(x.d)===escolha.dia)) escolha.dia = data(dias[0].d);
+  const dia = dias.find(x=>data(x.d)===escolha.dia);
+  $('dias').innerHTML = dias.map(x=>ficha('dia', data(x.d), x.nome+'<br>'+data(x.d), data(x.d)===escolha.dia)).join('');
+  const hs = horariosDe(dia.d);
+  if(!hs.includes(escolha.hora)) escolha.hora = null;
+  const turno = (nome, f) => {
+    const h = hs.filter(f);
+    return h.length ? `<p class="turno">${nome}</p><div class="fichas">${h.map(m=>ficha('hora',m,hora(m),m===escolha.hora)).join('')}</div>` : '';
+  };
+  $('horas').innerHTML = turno('Manhã', m=>m<720) + turno('Tarde', m=>m>=720);
+  resumo();
+}
+function resumo(){
+  const c = conta(), r = $('resumo');
+  r.classList.remove('falta');
+  const nomes = c.s.map((x,i)=> i ? x.nome.toLowerCase() : x.nome);
+  if(!c.s.length) r.innerHTML = '<b>Escolha pelo menos um serviço</b>';
+  else r.innerHTML = `<b>${lista(nomes)}, R$ ${c.total}</b>` +
+    (escolha.hora===null ? `${tempo(c.min)}. Falta a hora.` : `${escolha.dia} às ${hora(escolha.hora)}, ${tempo(c.min)}`);
+  const d = diasLivres().find(x=>data(x.d)===escolha.dia);
+  const nome = $('nome').value.trim();
+  const pronto = c.s.length>0 && escolha.hora!==null;
+  $('enviar').href = 'https://wa.me/'+WHATSAPP + (pronto ? '?text='+encodeURIComponent(
+    `Oi! Quero agendar na Barbearia Freitas.\nServiço: ${lista(nomes)} (R$ ${c.total})\nDia: ${SEMANA[d.d.getDay()]}, ${escolha.dia}, às ${hora(escolha.hora)}` + (nome ? `\nNome: ${nome}` : '')) : '');
+  return pronto;
+}
+function foco(grupo, valor){           // redesenhar não pode tirar o foco de quem usa teclado
+  const el = document.querySelector(`input[name="${grupo}"][value="${valor}"]`);
+  if(el) el.focus({preventScroll:true});
+}
+
+$('tabela').innerHTML = SERVICOS.map(x=>
+  `<label class="linha"><input type="checkbox" name="servico" value="${x.id}"${escolha.servicos.has(x.id)?' checked':''}><span class="nome">${x.nome}<small>${tempo(x.min)}</small></span><span class="preco">R$ ${x.preco}</span></label>`).join('');
+
+$('agendar').addEventListener('change', e=>{
+  const {name, value, checked} = e.target;
+  if(name==='servico'){ checked ? escolha.servicos.add(value) : escolha.servicos.delete(value); desenha(); }
+  if(name==='dia'){ escolha.dia = value; desenha(); foco(name,value); }
+  if(name==='hora'){ escolha.hora = +value; resumo(); }
+});
+$('nome').addEventListener('input', resumo);
+$('agendar').addEventListener('submit', e=>{ e.preventDefault(); $('enviar').click(); });
+$('enviar').addEventListener('click', e=>{
+  if(resumo()) return;
+  e.preventDefault();
+  const semServico = !escolha.servicos.size;
+  $('resumo').innerHTML = semServico ? '<b>Escolha pelo menos um serviço</b>' : '<b>Escolha a hora para agendar</b>';
+  $('resumo').classList.add('falta');
+  if(semServico) $('agendar').scrollIntoView();
+  else { $('horarios').scrollIntoView({block:'start'}); $('horarios').focus({preventScroll:true}); }
+});
+
+(function(){
+  const n = agora(), m = n.getHours()*60+n.getMinutes();
+  $('estado').textContent = aberto(n) && m>=ABRE && m<FECHA ? 'Aberto agora, até as '+hora(FECHA)+'.'
+    : aberto(n) && m<ABRE ? 'Abre hoje às '+hora(ABRE)+'.' : 'Fechado agora. Agende para outro dia.';
+})();
+desenha();
+</script>
+</body>
+</html>
